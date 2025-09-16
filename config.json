@@ -1,0 +1,103 @@
+{
+  "workflowApiVersion": "1.1",
+  "metaData": {
+    "icon": "images/icon.png",
+    "category": "message",
+    "isConfigured": true
+  },
+  "type": "REST",
+  "lang": {
+    "en-US": {
+      "name": "Karix WhatsApp Messenger",
+      "description": "Send WhatsApp messages via Karix API and store responses in Data Extension",
+      "step1Label": "Configure WhatsApp Message"
+    }
+  },
+  "arguments": {
+    "execute": {
+      "inArguments": [
+        {
+          "contactKey": "{{Contact.Key}}",
+          "phoneNumber": "{{Contact.Attribute.WhatsAppNumber}}",
+          "firstName": "{{Contact.Attribute.FirstName}}",
+          "lastName": "{{Contact.Attribute.LastName}}",
+          "email": "{{Contact.Attribute.EmailAddress}}"
+        }
+      ],
+      "outArguments": [],
+      "url": "https://your-domain.com/execute",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "JSON",
+      "useJwt": true,
+      "timeout": 10000
+    }
+  },
+  "configurationArguments": {
+    "applicationExtensionKey": "karix-whatsapp-activity",
+    "save": {
+      "url": "https://your-domain.com/save",
+      "verb": "POST",
+      "useJwt": true
+    },
+    "publish": {
+      "url": "https://your-domain.com/publish",
+      "verb": "POST",
+      "useJwt": true
+    },
+    "validate": {
+      "url": "https://your-domain.com/validate",
+      "verb": "POST",
+      "useJwt": true
+    },
+    "stop": {
+      "url": "https://your-domain.com/stop",
+      "verb": "POST",
+      "useJwt": true
+    }
+  },
+  "wizardSteps": [
+    {
+      "label": "Configure WhatsApp Message",
+      "key": "step1"
+    }
+  ],
+  "userInterfaces": {
+    "configModal": {
+      "height": 600,
+      "width": 800,
+      "fullscreen": false
+    }
+  },
+  "schema": {
+    "arguments": {
+      "execute": {
+        "inArguments": [
+          {
+            "messageTemplate": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in"
+            },
+            "templateParams": {
+              "dataType": "Text",
+              "isNullable": true,
+              "direction": "in"
+            },
+            "phoneNumber": {
+              "dataType": "Phone",
+              "isNullable": false,
+              "direction": "in"
+            },
+            "contactKey": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
